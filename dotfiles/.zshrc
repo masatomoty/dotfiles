@@ -1,5 +1,3 @@
-export GITHUB_TOKEN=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
-
 ## PATH
 [ -f $ZSHDIR/path.zsh ] && . $ZSHDIR/path.zsh
 
@@ -17,5 +15,6 @@ export GITHUB_TOKEN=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
 [ -f $ZSHDIR/alias.zsh ] && . $ZSHDIR/alias.zsh
 
 # starship
+[[ $(uname -m) == x86_64 ]] && export STARSHIP_ARCH=x86_64
 eval "$(starship init zsh)"
 

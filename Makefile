@@ -1,8 +1,12 @@
-all: macos-install
+.PHONY: all install link brew
 
-macos-self-install:
-	brew update
-	brew install ansible
+all: install
 
-macos-install:
-	cd macos && ansible-playbook local.yml -i hosts
+install: link brew
+
+# dotfiles/ -> ~ , config/ -> ~/.config にシンボリックリンクを張る
+link:
+	./link.sh
+
+brew:
+	brew bundle --file=Brewfile

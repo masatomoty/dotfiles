@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
@@ -6,7 +7,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ln -snfv "$SCRIPT_DIR/.gitconfig" ~/.gitconfig
 
 # dotfilesディレクトリに移動
-cd ./dotfiles
+cd "$SCRIPT_DIR/dotfiles"
 
 # シンボリックリンクを貼る先のディレクトリ
 # 例: ホームディレクトリ
@@ -24,7 +25,7 @@ find . -type f | while read file; do
     ln -snfv "$(pwd)/$file" "$target"
 done
 
-cd ../config
+cd "$SCRIPT_DIR/config"
 
 CONFIG_PATH=~/.config
 
