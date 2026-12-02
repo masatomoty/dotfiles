@@ -3,6 +3,10 @@ scan_timeout = 10
 [python]
 disabled = true
 
+# volta の node shim はコールドスタートで数秒かかりプロンプトが止まるので無効化
+[nodejs]
+disabled = true
+
 [character]
 error_symbol = "[❯](bold red)"
 success_symbol = "[❯](bold green)"
