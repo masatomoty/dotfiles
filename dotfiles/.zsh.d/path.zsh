@@ -1,3 +1,17 @@
+# `eval "$(tool init)"` は毎回プロセス起動で遅いので、出力をキャッシュする。
+# ツール本体が更新されたら (バイナリの方が新しければ) 作り直す。
+_cached_eval() {
+  local name=$1; shift
+  local bin=${commands[$1]}
+  [[ -z $bin ]] && return
+  local cache=${XDG_CACHE_HOME:-$HOME/.cache}/zsh-init/$name.zsh
+  if [[ ! -s $cache || ${bin:A} -nt $cache ]]; then
+    mkdir -p ${cache:h}
+    "$@" >| $cache
+  fi
+  source $cache
+}
+
 export LDFLAGS="-L/usr/local/opt/zlib/lib"
 export CPPFLAGS="-I/usr/local/opt/zlib/include"
 
@@ -15,12 +29,12 @@ export PATH="$HOME/.cargo/bin:$PATH"
 
 # rbebv
 export PATH="$HOME/.rbenv/bin:$PATH" 
-eval "$(rbenv init - zsh)"
+_cached_eval rbenv rbenv init - --no-rehash zsh
 
 # pyenv
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
+_cached_eval pyenv pyenv init - --no-rehash zsh
 
 # node
 if [ -d ${HOME}/node_modules/.bin ]; then
@@ -36,10 +50,10 @@ export NVM_DIR="/Users/masatomotoyama/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"  # This loads nvm
 
 # direnv
-eval "$(direnv hook zsh)"
+_cached_eval direnv direnv hook zsh
 
 # zoxide
-eval "$(zoxide init zsh --hook prompt )"
+_cached_eval zoxide zoxide init zsh --hook prompt
 
 # font
 export TERM=xterm-256color

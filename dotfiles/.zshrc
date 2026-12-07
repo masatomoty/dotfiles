@@ -16,5 +16,5 @@
 
 # starship
 [[ $(uname -m) == x86_64 ]] && export STARSHIP_ARCH=x86_64
-eval "$(starship init zsh)"
+_cached_eval starship starship init zsh
 

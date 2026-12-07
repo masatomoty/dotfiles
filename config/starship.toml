@@ -7,6 +7,10 @@ disabled = true
 [nodejs]
 disabled = true
 
+# rbenv の ruby shim も同様にコールドスタートで遅く timeout 警告が出るので無効化
+[ruby]
+disabled = true
+
 [character]
 error_symbol = "[❯](bold red)"
 success_symbol = "[❯](bold green)"
