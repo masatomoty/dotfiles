@@ -1,12 +1,12 @@
-.PHONY: all install link brew
+.PHONY: all install link port
 
 all: install
 
-install: link brew
+install: link port
 
 # dotfiles/ -> ~ , config/ -> ~/.config にシンボリックリンクを張る
 link:
 	./link.sh
 
-brew:
-	brew bundle --file=Brewfile
+port:
+	grep -v '^#' ports.txt | grep -v '^[[:space:]]*$$' | awk '{print $$1}' | xargs sudo port install

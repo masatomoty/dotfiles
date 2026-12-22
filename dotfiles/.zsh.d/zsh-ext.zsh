@@ -40,7 +40,7 @@ zstyle ':completion:*' cache-path ~/.zsh/cache
 zstyle ':completion:*' verbose no
 
 ## sudo の時にコマンドを探すパス
-zstyle ':completion:*:sudo:*' command-path /usr/local/sbin /usr/local/bin /usr/sbin /usr/bin /sbin /bin
+zstyle ':completion:*:sudo:*' command-path /opt/local/sbin /opt/local/bin /usr/sbin /usr/bin /sbin /bin
 
 setopt no_beep  # 補完候補がないときなどにビープ音を鳴らさない。
 setopt no_nomatch # git show HEAD^とかrake foo[bar]とか使いたい

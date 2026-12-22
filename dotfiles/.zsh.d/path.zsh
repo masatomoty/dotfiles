@@ -12,17 +12,16 @@ _cached_eval() {
   source $cache
 }
 
-export LDFLAGS="-L/usr/local/opt/zlib/lib"
-export CPPFLAGS="-I/usr/local/opt/zlib/include"
+export LDFLAGS="-L/opt/local/lib"
+export CPPFLAGS="-I/opt/local/include"
 
-export PATH="$PATH:/usr/local/bin:/usr/local/sbin"
+export PATH="$PATH:/opt/local/bin:/opt/local/sbin"
 export GOPATH=$HOME/dev
 export PATH="$PATH:$GOP:ATH/bin"
-export PGDATA=/usr/local/var/postgres
 export PATH="$GOPATH/bin:$PATH"
 export GOBIN=$GOPATH/bin
 
-export PATH=$PATH:/usr/local/Cellar/libpq/14.3/bin/:~/bin/
+export PATH=$PATH:~/bin/
 
 # rust
 export PATH="$HOME/.cargo/bin:$PATH"

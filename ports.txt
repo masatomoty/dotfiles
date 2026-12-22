@@ -1,0 +1,60 @@
+# shell
+zsh
+
+# editor
+neovim
+
+# infra
+py-awscli2
+# ecspresso (kayac/tap 独自のツールで MacPorts に無い。GitHub Release から手動導入: https://github.com/kayac/ecspresso/releases)
+
+# env
+direnv
+rbenv
+tfenv
+# pyenv (MacPorts に該当ポートなし。Python のバージョン管理は port の python3xx + `port select python` に切り替えるか別途検討)
+pipx
+
+# node
+# volta (MacPorts の `volta` は同名の別ソフト(Squid 互換 URI リダイレクター)なので導入禁止。Node.js の Volta は公式インストーラーで入れる: https://volta.sh)
+yarn
+
+# git
+wget
+tig
+ghq
+
+# search
+fzf
+peco
+tree
+
+# alternative commands
+bat       # cat
+fd        # find
+eza       # ls
+bandwhich # lsof
+zoxide    # cd
+ripgrep   # grep
+
+# parser
+jq
+
+# process
+procs
+
+# font
+# font-hack-nerd-font (MacPortsに該当ポートなし。Nerd Fonts公式配布元から手動導入: https://www.nerdfonts.com)
+
+# terminal
+starship
+alacritty
+wezterm
+zellij
+
+# tunnel
+# ngrok (MacPortsに該当ポートなし。公式サイトまたは npm 等で導入)
+
+# zsh
+zsh-completions
+zsh-autosuggestions
