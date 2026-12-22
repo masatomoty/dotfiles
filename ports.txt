@@ -7,6 +7,9 @@ neovim
 # infra
 py-awscli2
 # ecspresso (kayac/tap 独自のツールで MacPorts に無い。GitHub Release から手動導入: https://github.com/kayac/ecspresso/releases)
+docker
+docker-compose
+colima # Docker Desktop の代替。GUIなし。`colima start` でVMを起動してから docker コマンドを使う
 
 # env
 direnv
@@ -23,6 +26,7 @@ yarn
 wget
 tig
 ghq
+gh
 
 # search
 fzf
